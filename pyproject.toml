@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kyra-network"
+version = "0.1.0"
+description = "A standalone AI agent platform with multi-LLM support"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Kyra Network", email = "kyranetworkk@gmail.com" }
+]
+keywords = ["ai", "agents", "llm", "automation", "sdk"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.27.0",
+    "sqlalchemy>=2.0.0",
+    "aiosqlite>=0.19.0",
+    "greenlet>=3.0.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "litellm>=1.80.8",
+    "httpx>=0.26.0",
+    "typer>=0.9.0",
+    "rich>=13.7.0",
+    "python-dotenv>=1.0.0",
+    "websockets>=12.0",
+    "fastmcp>=2.0.0",
+    # X402 payment protocol support
+    "x402>=1.0.0",
+    "eth-account>=0.11.0",
+    "web3>=6.11.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "black>=24.0.0",
+    "ruff>=0.2.0",
+]
+
+[project.scripts]
+kyra = "kyra.cli.main:app"
+
+[project.urls]
+Homepage = "https://github.com/kyra-network/kyra"
+Documentation = "https://docs.kyra.network"
+Repository = "https://github.com/kyra-network/kyra"
+
+[tool.hatch.build.targets.wheel]
+packages = ["kyra"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+ignore = ["E501"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
